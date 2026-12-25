@@ -1,0 +1,140 @@
+{
+  "name": "markdown-hover-toc",
+  "displayName": "Markdown Hover TOC",
+  "description": "Hover table of contents and heading jump list for VS Code's built-in markdown preview.",
+  "version": "0.3.0",
+  "publisher": "local",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "toc",
+    "outline",
+    "headings"
+  ],
+  "main": "./dist/extension.cjs",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "markdown.previewScripts": [
+      "./dist/preview.js"
+    ],
+    "markdown.previewStyles": [
+      "./media/preview.css"
+    ],
+    "markdown.markdownItPlugins": true,
+    "configuration": {
+      "title": "Markdown Hover TOC",
+      "properties": {
+        "markdownHoverToc.jumpListShortcut": {
+          "type": "string",
+          "default": "mod+shift+o",
+          "order": 1,
+          "markdownDescription": "Shortcut that opens the heading list while the markdown preview has focus. Join keys with `+`. Modifiers: `mod` (Cmd on macOS, Ctrl elsewhere), `cmd`, `ctrl`, `alt`, `shift`. Leave empty to turn the shortcut off; an invalid value falls back to the default.",
+          "scope": "window"
+        },
+        "markdownHoverToc.jumpBackShortcut": {
+          "type": "string",
+          "default": "alt+left",
+          "order": 2,
+          "markdownDescription": "Shortcut that returns to where you were before the last jump. When there is nothing to return to, VS Code handles the key as usual. Join keys with `+`. Modifiers: `mod` (Cmd on macOS, Ctrl elsewhere), `cmd`, `ctrl`, `alt`, `shift`. Leave empty to turn the shortcut off; an invalid value falls back to the default.",
+          "scope": "window"
+        },
+        "markdownHoverToc.jumpForwardShortcut": {
+          "type": "string",
+          "default": "alt+right",
+          "order": 3,
+          "markdownDescription": "Shortcut that goes forward again after jumping back. When there is nowhere to go, VS Code handles the key as usual. Join keys with `+`. Modifiers: `mod` (Cmd on macOS, Ctrl elsewhere), `cmd`, `ctrl`, `alt`, `shift`. Leave empty to turn the shortcut off; an invalid value falls back to the default.",
+          "scope": "window"
+        },
+        "markdownHoverToc.panel.side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "order": 4,
+          "description": "Edge of the preview that opens the heading panel.",
+          "scope": "window"
+        },
+        "markdownHoverToc.panel.width": {
+          "type": "number",
+          "default": 320,
+          "minimum": 160,
+          "maximum": 800,
+          "order": 5,
+          "description": "Width of the heading panel in pixels.",
+          "scope": "window"
+        },
+        "markdownHoverToc.panel.maxLevel": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 6,
+          "order": 6,
+          "description": "Deepest heading level shown in the panel. 2 shows # and ## headings only. The jump list always contains all headings.",
+          "scope": "window"
+        },
+        "markdownHoverToc.panel.pinned": {
+          "type": "boolean",
+          "default": false,
+          "order": 7,
+          "description": "Keep the heading panel open next to the text. The pin button in the panel overrides this until you change this setting.",
+          "scope": "window"
+        },
+        "markdownHoverToc.panel.markers": {
+          "type": "boolean",
+          "default": true,
+          "order": 8,
+          "description": "Show a faint mark for each heading at the edge of the preview.",
+          "scope": "window"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc -p .",
+    "test:unit": "node --test \"test/unit/*.test.ts\"",
+    "test:integration": "npm run build && node --test test/integration/integration.test.ts",
+    "test": "npm run typecheck && npm run test:unit && npm run test:integration",
+    "vscode:prepublish": "npm run typecheck && node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "~1.100.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "markdown-it": "^15.2.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lrwx00t/markdown-hover-toc.git"
+  },
+  "homepage": "https://github.com/lrwx00t/markdown-hover-toc#readme",
+  "bugs": {
+    "url": "https://github.com/lrwx00t/markdown-hover-toc/issues"
+  }
+}

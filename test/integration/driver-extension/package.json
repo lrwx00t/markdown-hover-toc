@@ -1,0 +1,9 @@
+{
+  "name": "mht-test-driver",
+  "publisher": "test",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./main.js",
+  "activationEvents": ["onStartupFinished"]
+}

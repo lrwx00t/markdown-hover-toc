@@ -1,0 +1,256 @@
+.mht-panel,
+.mht-jump {
+	box-sizing: border-box;
+	position: fixed;
+	z-index: 10000;
+	background: var(--vscode-editorWidget-background);
+	color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+	border: 1px solid var(--vscode-contrastBorder, var(--vscode-editorWidget-border, transparent));
+	box-shadow: 0 0 8px 2px var(--vscode-widget-shadow, transparent);
+	font-family: var(--vscode-font-family);
+	font-size: var(--vscode-font-size);
+	line-height: 22px;
+}
+
+.mht-panel {
+	top: 0;
+	bottom: 0;
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	width: min(var(--mht-width), 85vw);
+	border-width: 0 1px 0 0;
+	transform: translateX(-100%);
+	visibility: hidden;
+	box-shadow: none;
+	transition: transform 120ms ease-out, visibility 0s 120ms;
+}
+
+.mht-right .mht-panel {
+	left: auto;
+	right: 0;
+	border-width: 0 0 0 1px;
+	transform: translateX(100%);
+}
+
+.mht-panel.mht-open {
+	transform: none;
+	visibility: visible;
+	box-shadow: 0 0 8px 2px var(--vscode-widget-shadow, transparent);
+	transition: transform 120ms ease-out;
+}
+
+/* Pinned: make room for the panel instead of covering the text. */
+.mht-pinned {
+	padding-left: var(--mht-width);
+}
+
+.mht-pinned.mht-right {
+	padding-left: 0;
+	padding-right: var(--mht-width);
+}
+
+.mht-pinned .mht-panel.mht-open {
+	box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.mht-panel,
+	.mht-panel.mht-open {
+		transition: none;
+	}
+}
+
+.mht-header {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	flex: none;
+	padding: 6px 6px 4px 12px;
+	font-weight: 600;
+}
+
+.mht-header > span {
+	flex: 1;
+}
+
+.mht-button {
+	display: flex;
+	padding: 3px;
+	background: none;
+	color: inherit;
+	border: 0;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.mht-button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.mht-button:hover:enabled {
+	background: var(--vscode-toolbar-hoverBackground);
+	outline: 1px dashed var(--vscode-contrastActiveBorder, transparent);
+}
+
+.mht-button:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+}
+
+.mht-pin[aria-pressed='true'] {
+	background: var(--vscode-inputOption-activeBackground);
+	color: var(--vscode-inputOption-activeForeground);
+	outline: 1px solid var(--vscode-contrastActiveBorder, transparent);
+}
+
+.mht-list {
+	position: relative;
+	flex: 1;
+	padding-bottom: 8px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+/* One line per heading, as a hint that the panel is there. They move closer together when there are many. */
+.mht-markers {
+	position: fixed;
+	z-index: 9999;
+	top: 50%;
+	left: 4px;
+	display: flex;
+	flex-direction: column;
+	max-height: 70vh;
+	overflow: hidden;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.mht-right .mht-markers {
+	left: auto;
+	right: 4px;
+	align-items: flex-end;
+}
+
+.mht-markers[hidden] {
+	display: none;
+}
+
+.mht-markers > div {
+	flex: 0 1 8px;
+	min-height: 0;
+	width: calc(12px - var(--mht-depth) * 2px);
+}
+
+.mht-markers > div::before {
+	content: '';
+	display: block;
+	height: 2px;
+	max-height: 100%;
+	border-radius: 1px;
+	background: var(--vscode-foreground);
+	opacity: 0.25;
+}
+
+.mht-markers > div[aria-current]::before {
+	background: var(--vscode-focusBorder);
+	opacity: 1;
+}
+
+.mht-jump {
+	top: 8px;
+	left: 50%;
+	width: min(600px, calc(100vw - 32px));
+	padding: 6px;
+	transform: translateX(-50%);
+	border-radius: 6px;
+}
+
+.mht-jump[hidden] {
+	display: none;
+}
+
+.mht-input {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	margin: 0 0 6px;
+	padding: 3px 6px;
+	background: var(--vscode-input-background);
+	color: var(--vscode-input-foreground);
+	border: 1px solid var(--vscode-input-border, transparent);
+	border-radius: 2px;
+	font: inherit;
+}
+
+.mht-input:focus {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: -1px;
+}
+
+.mht-input::placeholder {
+	color: var(--vscode-input-placeholderForeground);
+}
+
+.mht-options {
+	position: relative;
+	max-height: min(440px, calc(100vh - 80px));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.mht-item {
+	box-sizing: border-box;
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0 12px 0 calc(12px + var(--mht-depth, 0) * 14px);
+	background: none;
+	color: inherit;
+	border: 0;
+	font: inherit;
+	text-align: start;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: pointer;
+	outline-offset: -1px;
+}
+
+.mht-item:hover {
+	background: var(--vscode-list-hoverBackground);
+	color: var(--vscode-list-hoverForeground, inherit);
+	outline: 1px dashed var(--vscode-contrastActiveBorder, transparent);
+}
+
+.mht-item[aria-current],
+.mht-item[aria-selected] {
+	background: var(--vscode-list-activeSelectionBackground);
+	color: var(--vscode-list-activeSelectionForeground);
+	outline: 1px solid var(--vscode-contrastActiveBorder, transparent);
+}
+
+.mht-item:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+}
+
+.mht-parent {
+	margin-inline-start: 8px;
+	font-size: 0.9em;
+	opacity: 0.7;
+}
+
+.mht-item mark {
+	background: none;
+	color: var(--vscode-list-highlightForeground, inherit);
+	font-weight: 600;
+}
+
+.mht-item[aria-selected] mark {
+	color: var(--vscode-list-focusHighlightForeground, var(--vscode-list-highlightForeground, inherit));
+}
+
+.mht-empty {
+	padding: 0 12px;
+	opacity: 0.7;
+}

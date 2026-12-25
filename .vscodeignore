@@ -1,0 +1,9 @@
+**
+!package.json
+!README.md
+!dist/extension.cjs
+!dist/preview.js
+!media/*.css
+!LICENSE
+!CHANGELOG.md
+!images/icon.png
